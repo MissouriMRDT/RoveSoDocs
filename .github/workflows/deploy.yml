@@ -466,6 +466,7 @@ jobs:
     runs-on: ubuntu-latest
     needs:
       - build_hub
+      - build_basestation_jekyll
       - build_rovesosim_jekyll
       - build_rovesosim_doxygen
       - build_autonomy_jekyll
@@ -501,6 +502,7 @@ jobs:
 
           # Base first (hub), then overlay sub-sites
           rsync -a "parts/hub-out/" dist/
+          rsync -a "parts/basestation-jekyll-out" dist/
           rsync -a "parts/sim-jekyll-out/" dist/
           rsync -a "parts/sim-doxygen-out/" dist/
           rsync -a "parts/autonomy-jekyll-out/" dist/
