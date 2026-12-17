@@ -47,7 +47,63 @@ jobs:
           path: out
 
   # -------------------------
-  # 2) Build RoveSoSimulator (Jekyll)
+  # 2) Build Basestation Software (Jekyll)
+  # -------------------------
+  build_basestation_jekyll:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Basestation (Jekyll)
+        uses: actions/checkout@v4
+        with:
+          repository: MissouriMRDT/Basestation_Software_Blazor
+          ref: docs/basestation-binder
+          path: src/Basestation_Software_Blazor
+          fetch-depth: 1
+          token: ${{ secrets.DOCS_BOT_TOKEN || github.token }}
+
+      - name: Setup Ruby (for Jekyll) - no cache
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+          bundler-cache: false
+          working-directory: src/Basestation_Software_Blazor/docs/basestation_binder
+
+      - name: Install gems (fresh, no cache)
+        working-directory: src/Basestation_Software_Blazor/docs/basestation_binder
+        env:
+          BUNDLE_WITHOUT: "development:test"
+        run: |
+          set -euo pipefail
+          rm -rf .bundle vendor/bundle Gemfile.lock
+          gem --version
+          bundler --version || gem install bundler
+          bundle config set --local path 'vendor/bundle'
+          bundle config set --local clean 'true'
+          bundle config set --local without 'development:test'
+          bundle install --jobs 4 --retry 3
+
+      - name: Build Basestation Binder site into out/
+        working-directory: src/Basestation_Software_Blazor/docs/basestation_binder
+        env:
+          JEKYLL_ENV: production
+          PAGES_REPO_NWO: MissouriMRDT/Basestation_Software_Blazor
+          JEKYLL_GITHUB_TOKEN: ${{ secrets.DOCS_BOT_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/out/basestation/_j"
+          bundle exec jekyll build \
+            --trace \
+            --baseurl "/basestation/_j" \
+            -d "$GITHUB_WORKSPACE/out/basestation/_j"
+
+      - name: Upload basestation jekyll artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: basestation-jekyll-out
+          path: out    
+
+  # -------------------------
+  # 3) Build RoveSoSimulator (Jekyll)
   # -------------------------
   build_rovesosim_jekyll:
     runs-on: ubuntu-latest
@@ -102,7 +158,7 @@ jobs:
           path: out
 
   # -------------------------
-  # 3) Stage RoveSoSimulator (Doxygen) from .static in hub repo
+  # 4) Stage RoveSoSimulator (Doxygen) from .static in hub repo
   # -------------------------
   build_rovesosim_doxygen:
     runs-on: ubuntu-latest
@@ -131,7 +187,7 @@ jobs:
           path: out
 
   # -------------------------
-  # 4) Build Autonomy Software (Jekyll)
+  # 5) Build Autonomy Software (Jekyll)
   # -------------------------
   build_autonomy_jekyll:
     runs-on: ubuntu-latest
@@ -188,7 +244,7 @@ jobs:
           path: out
 
   # -------------------------
-  # 5) Build Autonomy_Software (Doxygen)
+  # 6) Build Autonomy_Software (Doxygen)
   # -------------------------
   build_autonomy_doxygen:
     runs-on: ubuntu-latest
@@ -251,7 +307,7 @@ jobs:
           path: out
 
   # -------------------------
-  # 5) Build Embedded_Docs (Doxygen)
+  # 7) Build Embedded_Docs (Doxygen)
   # -------------------------
   build_embedded_doxygen:
     runs-on: ubuntu-latest
@@ -301,7 +357,7 @@ jobs:
           path: out
 
   # -------------------------
-  # 6) Build RoveComm Base (Jekyll Guide)
+  # 8) Build RoveComm Base (Jekyll Guide)
   # -------------------------
   build_rovecomm_jekyll:
     runs-on: ubuntu-latest
@@ -358,7 +414,7 @@ jobs:
           path: out
 
   # -------------------------
-  # 7) Build RoveComm C++ (Doxygen)
+  # 9) Build RoveComm C++ (Doxygen)
   # -------------------------
   build_rovecommcpp_doxygen:
     runs-on: ubuntu-latest
@@ -404,7 +460,7 @@ jobs:
           path: out
 
   # -------------------------
-  # 8) Assemble + Search + 404 patch + Publish artifact
+  # 10) Assemble + Search + 404 patch + Publish artifact
   # -------------------------
   assemble:
     runs-on: ubuntu-latest
