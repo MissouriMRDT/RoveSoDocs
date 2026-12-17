@@ -24,6 +24,12 @@ features:
     details: "High-level autonomy operations manual & architecture guide—subsystem deep dives, state machine, tuning guide, and vision pipelines."
     link: /autonomy/_j/
     linkText: "Open Autonomy Binder"
+
+  - icon: "🖥️"
+    title: "Basestation Software (Binder)"
+    details: "Blazor-based rover basestation operations manual & architecture guide—UI components, telemetry, controls, and setup."
+    link: /basestation/_j/
+    linkText: "Open Basestation Binder"
     
   - icon: "🔋"
     title: "Embedded Docs (Doxygen)"

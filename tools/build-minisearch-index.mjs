@@ -45,6 +45,8 @@ function sectionFromUrl(url) {
   if (url.startsWith("/autonomy/_d/")) return "Autonomy Software (Doxygen)";
   if (url.startsWith("/autonomy/_j/")) return "Autonomy Software (Binder)";
   if (url.startsWith("/autonomy/")) return "Autonomy Software";
+  if (url.startsWith("/basestation/_j/")) return "Basestation Software (Binder)";
+  if (url.startsWith("/basestation/")) return "Basestation Software";
   if (url.startsWith("/RoveSoSimulator/_d/"))
     return "RoveSoSimulator (Doxygen)";
   if (url.startsWith("/RoveSoSimulator/_j/")) return "RoveSoSimulator (Jekyll)";

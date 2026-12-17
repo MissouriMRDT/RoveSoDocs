@@ -8,6 +8,8 @@ const REFRESH_PREFIXES = [
   '/autonomy/_d/',
   '/autonomy/_j/',
   '/autonomy/',
+  '/basestation/_j/',
+  '/basestation/',
   '/RoveSoSimulator/_d/',
   '/RoveSoSimulator/_j/',
   '/embedded/',
@@ -54,6 +56,7 @@ const quickLinks = computed(() => {
   return [
     { label: 'Autonomy Software (Doxygen)', href: b + '/autonomy/_d/' },
     { label: 'Autonomy Software (Binder)', href: b + '/autonomy/_j/' },
+    { label: 'Basestation Software (Binder)', href: b + '/basestation/_j/' },
     { label: 'RoveSoSimulator (Doxygen)', href: b + '/RoveSoSimulator/_d/' },
     { label: 'RoveSoSimulator (Jekyll)', href: b + '/RoveSoSimulator/_j/' },
     { label: 'Embedded', href: b + '/embedded/' },
